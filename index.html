@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>歴史上のブラック企業クイズ</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Yu Gothic","Hiragino Sans",sans-serif;
+  background:linear-gradient(135deg,#111827,#3b1d1d);
+  color:#fff;
+}
+.layout{
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  gap:20px;
+  padding:20px;
+}
+.game{
+  width:100%;
+  max-width:760px;
+  background:rgba(0,0,0,.62);
+  border:2px solid #ef4444;
+  border-radius:18px;
+  padding:26px;
+  box-shadow:0 14px 35px rgba(0,0,0,.35);
+}
+h1{
+  text-align:center;
+  color:#fecaca;
+  margin-top:0;
+}
+.sub{
+  text-align:center;
+  color:#ddd;
+  margin-bottom:24px;
+  line-height:1.7;
+}
+.status{
+  display:flex;
+  justify-content:space-between;
+  color:#fecaca;
+  font-weight:bold;
+  margin-bottom:20px;
+}
+.question{
+  background:rgba(255,255,255,.08);
+  padding:22px;
+  border-radius:14px;
+  line-height:1.8;
+  font-size:1.2rem;
+  margin-bottom:20px;
+  border-left:6px solid #ef4444;
+}
+.choices{
+  display:grid;
+  gap:12px;
+}
+button{
+  border:none;
+  border-radius:12px;
+  padding:15px;
+  font-size:1rem;
+  font-weight:bold;
+  cursor:pointer;
+  background:#fee2e2;
+  color:#251111;
+  transition:.15s;
+}
+button:hover{
+  background:#fff1f2;
+  transform:translateY(-1px);
+}
+button.correct{
+  background:#22c55e;
+  color:#fff;
+}
+button.wrong{
+  background:#dc2626;
+  color:#fff;
+}
+button:disabled{
+  cursor:not-allowed;
+  transform:none;
+}
+.result{
+  margin-top:18px;
+  min-height:50px;
+  line-height:1.7;
+  font-weight:bold;
+}
+.explain{
+  color:#ddd;
+  margin-top:8px;
+  font-weight:normal;
+}
+.restart{
+  display:none;
+  margin-top:20px;
+  width:100%;
+  background:#ef4444;
+  color:#fff;
+}
+.ad-area{
+  width:320px;
+  min-width:320px;
+  position:sticky;
+  top:20px;
+}
+.ad-box{
+  background:rgba(0,0,0,.5);
+  border:2px solid #ef4444;
+  border-radius:14px;
+  padding:12px;
+}
+.ad-title{
+  text-align:center;
+  color:#fecaca;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+.note{
+  margin-top:18px;
+  color:#cbd5e1;
+  font-size:.9rem;
+  line-height:1.7;
+}
+@media(max-width:1000px){
+  .layout{
+    flex-direction:column;
+    align-items:center;
+  }
+  .ad-area{
+    width:100%;
+    min-width:auto;
+    position:static;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <div class="game">
+    <h1>歴史上のブラック企業クイズ</h1>
+    <div class="sub">ピラミッド建設・海軍・炭鉱・工場・船乗りなど、過酷すぎる労働史をクイズ化！</div>
+
+    <div class="status">
+      <div id="count">1 / 50</div>
+      <div id="score">正解 0</div>
+    </div>
+
+    <div id="question" class="question"></div>
+    <div id="choices" class="choices"></div>
+    <div id="result" class="result"></div>
+
+    <button id="restart" class="restart" onclick="restartGame()">もう一度遊ぶ</button>
+
+    <div class="note">
+      ※このクイズは歴史学習用です。時代背景上、強制労働・危険労働・低賃金労働などのテーマを扱います。
+    </div>
+  </div>
+
+  <div class="ad-area">
+    <div class="ad-box">
+      <div class="ad-title">スポンサー</div>
+
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8398161859137802"
+       crossorigin="anonymous"></script>
+      <!-- チェス -->
+      <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-8398161859137802"
+       data-ad-slot="5599163841"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+      <script>
+       (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+const baseQuizData = [
+{q:"古代エジプトのピラミッド建設で、現在の研究では労働者についてどう考えられることが多い？",choices:["季節労働者や組織された労働者も多かった","全員が現代の会社員だった","全員が王族だった","ロボットが作った"],answer:"季節労働者や組織された労働者も多かった",explain:"昔は奴隷だけのイメージが強かったですが、現在は農閑期の労働者や専門職集団も関わったと考えられています。"},
+{q:"ピラミッド建設の労働者に支給されたとされるものは？",choices:["パンやビール","スマホ手当","株式報酬","有給休暇カード"],answer:"パンやビール",explain:"古代エジプトではパンやビールが重要な食料で、労働者にも支給されたとされます。"},
+{q:"古代エジプトの大規模建設で大変だったことは？",choices:["巨大な石材の運搬","メール返信","リモート会議","電車通勤"],answer:"巨大な石材の運搬",explain:"石材を切り出し、運び、積み上げる作業は非常に大規模で重労働でした。"},
+{q:"万里の長城建設でよく語られる過酷さは？",choices:["長距離・寒暑・重労働","冷房が効きすぎた","昼休みが長すぎた","会議がオンラインだった"],answer:"長距離・寒暑・重労働",explain:"辺境での土木作業は環境も厳しく、多くの人々が動員されました。"},
+{q:"秦の始皇帝の時代、巨大事業に多く動員された人々は？",choices:["農民・兵士・囚人など","映画俳優だけ","貴族のペット","外国の観光客"],answer:"農民・兵士・囚人など",explain:"巨大な土木事業や軍事事業には、さまざまな身分の人々が動員されました。"},
+{q:"古代ローマの鉱山労働で特に過酷だった理由は？",choices:["地下で危険かつ重労働だった","毎日温泉付きだった","仕事が軽すぎた","全員が社長だった"],answer:"地下で危険かつ重労働だった",explain:"鉱山は落盤や粉じん、換気不足など危険が多い労働現場でした。"},
+{q:"古代ローマで奴隷が働かされた代表的な場所は？",choices:["鉱山や農場","ゲームセンター","宇宙基地","ファミレス"],answer:"鉱山や農場",explain:"ローマ社会では奴隷労働が経済を支える重要な要素でした。"},
+{q:"ガレー船の漕ぎ手の労働イメージとして近いものは？",choices:["長時間の肉体労働","座って読書だけ","昼寝中心","自由出勤"],answer:"長時間の肉体労働",explain:"ガレー船では多数の漕ぎ手が必要で、戦争や航海では過酷な作業になりました。"},
+{q:"中世の農奴が領主に負っていた義務に近いものは？",choices:["賦役や年貢","SNS運用","社内プレゼン","動画編集"],answer:"賦役や年貢",explain:"農奴は土地に縛られ、労働や収穫物の一部を領主に納める義務がありました。"},
+{q:"中世ヨーロッパの農民がつらかった理由として近いものは？",choices:["重い負担と不安定な収穫","休日が多すぎた","給料がドル払いだった","全員が貴族だった"],answer:"重い負担と不安定な収穫",explain:"天候不順や戦乱、税負担などで生活は不安定でした。"},
+
+{q:"大航海時代の船乗りが苦しんだ病気として有名なのは？",choices:["壊血病","花粉症だけ","近視","筋肉痛だけ"],answer:"壊血病",explain:"長期航海では新鮮な野菜や果物が不足し、ビタミンC欠乏による壊血病が問題になりました。"},
+{q:"大航海時代の船内環境でつらかったことは？",choices:["狭く不衛生で食料も悪くなりやすい","全室個室だった","毎日ビュッフェだった","冷暖房完備だった"],answer:"狭く不衛生で食料も悪くなりやすい",explain:"長い航海では水や食料の劣化、病気、狭い船内環境が問題でした。"},
+{q:"帆船時代の海軍で、規律違反に対する厳しい処罰として知られるものは？",choices:["鞭打ち","ボーナス支給","温泉旅行","早上がり"],answer:"鞭打ち",explain:"帆船時代の軍艦では厳しい規律と体罰が行われることがありました。"},
+{q:"イギリス海軍の強制徴募を指す言葉に近いものは？",choices:["プレスギャング","アルバイト募集","ヘッドハンティング","社員旅行"],answer:"プレスギャング",explain:"プレスギャングは船員を強制的に徴募する集団を指します。"},
+{q:"長期航海の船乗りにとって重要だった保存食は？",choices:["乾パンや塩漬け肉","生クリームケーキ","刺身盛り合わせ","アイス"],answer:"乾パンや塩漬け肉",explain:"保存できる食料が必須でしたが、質は悪化しやすく、生活は過酷でした。"},
+{q:"近世の捕鯨船で過酷だった点は？",choices:["長期航海と危険な狩猟","毎日定時退社","完全在宅勤務","短時間で高給確定"],answer:"長期航海と危険な狩猟",explain:"捕鯨船は長期間海に出て、危険な作業を伴いました。"},
+{q:"海軍や商船で少年が働かされることがあった理由は？",choices:["安価な労働力や見習いとして使われた","全員が船長だった","遊び目的だった","学校の遠足だった"],answer:"安価な労働力や見習いとして使われた",explain:"少年水夫や見習いは、厳しい船内労働に従事することがありました。"},
+{q:"帆船時代の水夫が命令に逆らいにくかった理由は？",choices:["船上では逃げ場が少なく規律が厳しかった","いつでも帰宅できた","自由に転職できた","全員が上司だった"],answer:"船上では逃げ場が少なく規律が厳しかった",explain:"航海中の船は閉鎖空間で、命令系統と規律が非常に重視されました。"},
+{q:"大航海時代の船乗りの食事でよくあった問題は？",choices:["食料や水が傷む","食べ放題だった","毎日寿司だった","カフェがあった"],answer:"食料や水が傷む",explain:"保存技術が限られ、水や食料の劣化が大きな問題でした。"},
+{q:"海軍で過酷な勤務が続くと起きやすい問題は？",choices:["疲労と病気の蔓延","休暇が増えすぎる","仕事がなくなる","給料が自動で倍になる"],answer:"疲労と病気の蔓延",explain:"狭い船内では疲労、栄養不足、感染症が深刻になりやすい環境でした。"},
+
+{q:"産業革命期の工場労働で問題になったことは？",choices:["長時間労働と低賃金","完全週休4日","高級ランチ付き","全員管理職"],answer:"長時間労働と低賃金",explain:"産業革命期には、工場での長時間労働や低賃金、劣悪な環境が社会問題になりました。"},
+{q:"産業革命期の児童労働で多かった仕事は？",choices:["工場や炭鉱の作業","宇宙飛行士","社長秘書","観光ガイド"],answer:"工場や炭鉱の作業",explain:"子どもが工場や炭鉱で働かされることがあり、後に法規制の対象になりました。"},
+{q:"炭鉱労働が危険だった理由は？",choices:["落盤・爆発・粉じん","景色が良すぎた","室温が快適すぎた","座席が広すぎた"],answer:"落盤・爆発・粉じん",explain:"炭鉱では落盤、ガス爆発、粉じんによる病気など多くの危険がありました。"},
+{q:"炭鉱でカナリアが使われた理由は？",choices:["有毒ガスの検知","歌の練習","時計代わり","給料計算"],answer:"有毒ガスの検知",explain:"カナリアは有毒ガスに敏感で、危険を知らせるために使われました。"},
+{q:"産業革命期の繊維工場で問題になったものは？",choices:["機械による事故","花火大会","長期休暇","無料旅行"],answer:"機械による事故",explain:"安全装置が十分でない機械で、けがや事故が起きることがありました。"},
+{q:"19世紀の工場で子どもが働かされた理由として近いものは？",choices:["賃金が安く、小さな体で機械周りに入りやすかった","全員博士だった","法律で遊びが禁止だった","大人が存在しなかった"],answer:"賃金が安く、小さな体で機械周りに入りやすかった",explain:"児童労働は低賃金労働力として使われ、危険な作業に従事することもありました。"},
+{q:"マッチ工場の女性労働者に起きた職業病として知られるものは？",choices:["リン中毒による顎の病気","日焼け","眠気だけ","虫歯だけ"],answer:"リン中毒による顎の病気",explain:"白リンを使うマッチ工場では、労働者に深刻な健康被害が出ました。"},
+{q:"19世紀の都市工場労働者が住んだ環境として近いものは？",choices:["過密で不衛生な住宅","高級リゾート","城の個室","森の別荘"],answer:"過密で不衛生な住宅",explain:"急速な都市化により、労働者階級の住環境は劣悪になりがちでした。"},
+{q:"産業革命期に労働運動が広がった背景は？",choices:["過酷な労働条件への不満","給料が高すぎた","休日が多すぎた","仕事が楽すぎた"],answer:"過酷な労働条件への不満",explain:"長時間労働や低賃金、安全性の問題が労働運動の背景にありました。"},
+{q:"工場法が作られた目的に近いものは？",choices:["労働時間や児童労働を規制するため","昼寝を義務化するため","給料をゼロにするため","工場を観光地にするため"],answer:"労働時間や児童労働を規制するため",explain:"イギリスなどで工場労働、とくに児童労働の規制が進められました。"},
+
+{q:"日本の近代化で、製糸工場の女性労働者が担った仕事は？",choices:["生糸の生産","映画撮影","宇宙開発","鉄道運転だけ"],answer:"生糸の生産",explain:"製糸業は日本の近代産業を支え、多くの女性労働者が働きました。"},
+{q:"富岡製糸場のような製糸業が日本経済に果たした役割は？",choices:["輸出産業として外貨獲得に貢献","ゲーム産業の中心","観光ホテル業の中心","銀行業だけ"],answer:"輸出産業として外貨獲得に貢献",explain:"生糸は重要な輸出品で、日本の近代化を支えました。"},
+{q:"女工哀史で描かれるテーマに近いものは？",choices:["製糸工場などの過酷な労働","王族の晩餐会","スポーツ大会","旅行記"],answer:"製糸工場などの過酷な労働",explain:"女工哀史は、近代日本の女性労働者の厳しい労働環境を伝える作品として知られます。"},
+{q:"足尾銅山で大きな社会問題となったものは？",choices:["鉱毒被害","通信障害","空港問題","映画公開"],answer:"鉱毒被害",explain:"足尾銅山鉱毒事件は、日本の公害問題の代表例として知られます。"},
+{q:"鉱山労働者が抱えやすかった健康問題は？",choices:["粉じんや有害物質による病気","甘い物不足だけ","髪型の乱れ","スマホ疲れ"],answer:"粉じんや有害物質による病気",explain:"鉱山では粉じんや有害物質、過酷な作業環境による健康被害が問題でした。"},
+{q:"戦前日本の炭鉱で厳しかった点として近いものは？",choices:["危険作業と厳しい管理","フレックスタイム","完全リモート","無料カフェ"],answer:"危険作業と厳しい管理",explain:"炭鉱は危険が多く、労務管理も厳しい現場がありました。"},
+{q:"タコ部屋労働とは何を指すことが多い？",choices:["労働者を拘束的に働かせる過酷な労働形態","タコ料理専門店","海辺の観光業","自由な副業制度"],answer:"労働者を拘束的に働かせる過酷な労働形態",explain:"逃げにくい環境で労働者を酷使する形態を指して使われます。"},
+{q:"北海道開拓や土木工事で問題になった過酷労働の例は？",choices:["囚人労働やタコ部屋労働","完全在宅勤務","短時間バイト","王族の趣味"],answer:"囚人労働やタコ部屋労働",explain:"北海道開拓や鉄道・道路工事では、過酷な労働が行われた例があります。"},
+{q:"近代日本の鉱山や工場で労働争議が起きた背景は？",choices:["賃金や労働条件への不満","給料が高すぎた","仕事が少なすぎた","全員が社長だった"],answer:"賃金や労働条件への不満",explain:"過酷な労働条件や低賃金に対する不満から、労働争議が起こりました。"},
+{q:"戦時中の動員で学生や女性が担ったことは？",choices:["工場などでの労働","海外旅行","ゲーム大会","株取引だけ"],answer:"工場などでの労働",explain:"戦時下では労働力不足を補うため、学生や女性も工場などに動員されました。"},
+
+{q:"アメリカの大陸横断鉄道建設で、多く働いた移民労働者は？",choices:["中国系労働者","古代エジプト王族","宇宙人","フランス王族"],answer:"中国系労働者",explain:"大陸横断鉄道建設では、多くの中国系労働者が危険な作業に従事しました。"},
+{q:"鉄道建設の現場で危険だった作業は？",choices:["山岳地帯の爆破や線路敷設","SNS投稿","レジ打ちだけ","料理配信"],answer:"山岳地帯の爆破や線路敷設",explain:"険しい地形での爆破、トンネル、線路敷設は命の危険を伴いました。"},
+{q:"パナマ運河建設で労働者を苦しめたものは？",choices:["熱帯病と過酷な環境","雪山登山","乾燥しすぎた空気","冷房病だけ"],answer:"熱帯病と過酷な環境",explain:"パナマ運河建設では、黄熱病やマラリアなどの病気と過酷な労働環境が問題でした。"},
+{q:"スエズ運河建設で問題となった労働形態に近いものは？",choices:["強制的な労働動員","完全希望制の趣味活動","オンライン授業","リゾート勤務"],answer:"強制的な労働動員",explain:"運河建設では現地労働者の大規模動員が行われ、過酷な労働が問題になりました。"},
+{q:"19世紀のプランテーションで強制労働と結びついた作物は？",choices:["綿花や砂糖","わさび","海苔","メロンソーダ"],answer:"綿花や砂糖",explain:"大西洋世界では奴隷労働が綿花や砂糖などの生産を支えました。"},
+{q:"奴隷貿易が『ブラック企業』どころではない理由は？",choices:["人間を商品として扱う非人道的制度だった","福利厚生が厚かった","自由契約だった","短期研修だった"],answer:"人間を商品として扱う非人道的制度だった",explain:"奴隷制度は人の自由と尊厳を奪う非人道的な制度でした。"},
+{q:"砂糖プランテーションの労働が過酷だった理由は？",choices:["熱帯環境で重労働が続いた","毎日試食だけだった","在宅でできた","休暇が長かった"],answer:"熱帯環境で重労働が続いた",explain:"サトウキビ栽培や製糖は厳しい環境での重労働でした。"},
+{q:"南北戦争前のアメリカ南部で綿花生産を支えた制度は？",choices:["奴隷制","終身雇用","完全歩合の副業","リモートワーク"],answer:"奴隷制",explain:"綿花プランテーションは奴隷労働に大きく依存していました。"},
+{q:"ゴム採取で過酷な強制労働が問題になった地域として知られるのは？",choices:["コンゴ自由国","江戸の日本橋","古代ギリシャの学校","北極観測所だけ"],answer:"コンゴ自由国",explain:"コンゴ自由国ではゴム採取をめぐる過酷な強制労働と暴力が国際問題になりました。"},
+{q:"植民地の鉱山労働で多かった問題は？",choices:["低賃金・危険・差別的管理","自由な有給取得","高級住宅支給","趣味の活動"],answer:"低賃金・危険・差別的管理",explain:"植民地支配下では現地労働者が不利な条件で働かされることが多くありました。"}
+];
+
+const quizData = [];
+
+for(let i = 0; i < 4; i++){
+  baseQuizData.forEach((item, index) => {
+    quizData.push({
+      q:item.q,
+      choices:[...item.choices],
+      answer:item.answer,
+      explain:item.explain
+    });
+  });
+}
+
+let questions = [];
+let current = 0;
+let score = 0;
+let lock = false;
+
+function shuffle(arr){
+  return arr.sort(() => Math.random() - 0.5);
+}
+
+function startGame(){
+  questions = shuffle([...quizData]).slice(0,50);
+  current = 0;
+  score = 0;
+  lock = false;
+  document.getElementById("restart").style.display = "none";
+  showQuestion();
+}
+
+function showQuestion(){
+  lock = false;
+  const q = questions[current];
+
+  document.getElementById("count").textContent = `${current + 1} / 50`;
+  document.getElementById("score").textContent = `正解 ${score}`;
+  document.getElementById("question").textContent = q.q;
+  document.getElementById("result").innerHTML = "";
+
+  const choicesEl = document.getElementById("choices");
+  choicesEl.innerHTML = "";
+
+  shuffle([...q.choices]).forEach(choice => {
+    const btn = document.createElement("button");
+    btn.textContent = choice;
+    btn.onclick = () => checkAnswer(btn, choice);
+    choicesEl.appendChild(btn);
+  });
+}
+
+function checkAnswer(button, choice){
+  if(lock) return;
+  lock = true;
+
+  const q = questions[current];
+  const buttons = document.querySelectorAll("#choices button");
+
+  buttons.forEach(btn => {
+    btn.disabled = true;
+    if(btn.textContent === q.answer){
+      btn.classList.add("correct");
+    }
+  });
+
+  if(choice === q.answer){
+    score++;
+    button.classList.add("correct");
+    document.getElementById("result").innerHTML =
+      `正解！<div class="explain">${q.explain}</div>`;
+  }else{
+    button.classList.add("wrong");
+    document.getElementById("result").innerHTML =
+      `不正解… 正解は「${q.answer}」<div class="explain">${q.explain}</div>`;
+  }
+
+  document.getElementById("score").textContent = `正解 ${score}`;
+
+  setTimeout(() => {
+    current++;
+    if(current < questions.length){
+      showQuestion();
+    }else{
+      finishGame();
+    }
+  }, 1700);
+}
+
+function finishGame(){
+  document.getElementById("question").textContent =
+    `50問終了！ ${score}問正解！`;
+
+  document.getElementById("choices").innerHTML = "";
+
+  let message = "";
+  if(score >= 45){
+    message = "歴史労働史マスター！過酷な現場の背景まで見えている！";
+  }else if(score >= 30){
+    message = "かなり詳しい！歴史の裏側に強い！";
+  }else{
+    message = "もう一度挑戦して、過酷すぎる労働史を覚えよう！";
+  }
+
+  document.getElementById("result").innerHTML = message;
+  document.getElementById("restart").style.display = "block";
+}
+
+function restartGame(){
+  startGame();
+}
+
+startGame();
+</script>
+
+</body>
+</html>
